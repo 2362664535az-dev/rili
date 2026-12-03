@@ -76,3 +76,12 @@ build/
 bin/
 logs/
 dist/
+
+# AgentFlow local secrets and generated workspace files
+.env
+deploy/.env
+*.log
+.env.*
+!.env.example
+*.tsbuildinfo
+/output/

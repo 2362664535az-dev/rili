@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+spring:
+  application:
+    name: agentflow-server
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/agentflow?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: disjob
+    password: disjob$123456
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: 123456
+      database: 0
+      connect-timeout: 3000
+      timeout: 5000
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# Disjob Supervisor datasource & Redis registry
+disjob:
+  datasource:
+    disjob:
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://localhost:3306/disjob?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+      username: disjob
+      password: disjob$123456
+      hikari:
+        minimum-idle: 2
+        maximum-pool-size: 15
+        connection-timeout: 2000
+  registry:
+    redis:
+      namespace: disjob_registry
+      session-timeout-ms: 60000
+  supervisor:
+    scan-triggering-job-period-ms: 3000
+    scan-waiting-instance-period-ms: 15000
+    scan-running-instance-period-ms: 30000
+    process-job-maximum-pool-size: 6
+
+agentflow:
+  worktree-root: ${AGENTFLOW_WORKTREE_ROOT:D:/rilixiangmu01/workspaces}
+  sandbox:
+    default-image: ${AGENTFLOW_SANDBOX_IMAGE:agentflow-sandbox:latest}
+    cpus: "2"
+    memory: "2g"
+    pids-limit: 256
+    timeout-seconds: 600
+  claude:
+    anthropic-base-url: ${ANTHROPIC_BASE_URL:https://api.deepseek.com/anthropic}
+    anthropic-auth-token: ${ANTHROPIC_AUTH_TOKEN:}
+    model: ${ANTHROPIC_MODEL:deepseek-chat}
+    small-fast-model: ${ANTHROPIC_SMALL_FAST_MODEL:deepseek-chat}

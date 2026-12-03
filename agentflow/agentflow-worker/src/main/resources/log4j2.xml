@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Properties>
+    <Property name="APP_NAME">${sys:app.name:-agentflow-worker}</Property>
+    <Property name="PATTERN_CONSOLE">%d{yyyy-MM-dd HH:mm:ss.SSS} | %highlight{%-5p} | %t | %c{1} | %msg%n</Property>
+  </Properties>
+
+  <Appenders>
+    <Console name="Console" target="SYSTEM_OUT">
+      <PatternLayout pattern="${PATTERN_CONSOLE}" />
+    </Console>
+  </Appenders>
+
+  <Loggers>
+    <Logger name="cn.agentflow" level="INFO" />
+    <Logger name="cn.ponfee.disjob" level="INFO" />
+    <Root level="INFO">
+      <AppenderRef ref="Console" />
+    </Root>
+  </Loggers>
+</Configuration>

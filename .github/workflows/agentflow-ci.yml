@@ -1,0 +1,49 @@
+name: AgentFlow CI
+
+on:
+  push:
+    branches: [ main, springboot3 ]
+    paths:
+      - 'agentflow/**'
+      - '.github/workflows/agentflow-ci.yml'
+  pull_request:
+    paths:
+      - 'agentflow/**'
+      - '.github/workflows/agentflow-ci.yml'
+
+jobs:
+  backend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Install Disjob modules to local Maven repo
+        run: mvn -B -DskipTests install
+      - name: Build and run AgentFlow backend tests (JDK 17)
+        working-directory: agentflow
+        run: mvn -B test package
+
+  frontend-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: agentflow/agentflow-web/package-lock.json
+      - name: Install dependencies
+        working-directory: agentflow/agentflow-web
+        run: npm ci
+      - name: Run Vitest unit tests
+        working-directory: agentflow/agentflow-web
+        run: npm test -- --run
+      - name: Type-check and production build
+        working-directory: agentflow/agentflow-web
+        run: npm run build
